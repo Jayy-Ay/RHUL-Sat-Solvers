@@ -11,7 +11,8 @@
 
 ### [Week 3] - Written in 10/18/2025
 - **Completed** Studied SAT Definition
-- **Completed** Evaluating CNF given a truth assignment
+- **Compeleted** Program that reads a CNF in DIMACS format
+- **Completed** Evaluating CNF given a truth assignment 
 - **Completed** Writing Unit Tests for CNF Evaluator
 - **Completed** Writing Diary.md
 - **Started** Studying CDCL and DPLL
