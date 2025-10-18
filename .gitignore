@@ -201,3 +201,11 @@ TSWLatexianTemp*
 *.vsix
 .history
 .ionide
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.pyc
+*.pyo

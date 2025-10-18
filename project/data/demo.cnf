@@ -1,0 +1,4 @@
+c Demo DIMACS CNF for testing: (A ∨ ¬B) ∧ (B ∨ C); 1=A, 2=B, 3=C
+p cnf 3 2
+1 -2 0
+2 3 0
