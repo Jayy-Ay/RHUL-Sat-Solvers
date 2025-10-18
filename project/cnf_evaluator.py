@@ -25,10 +25,10 @@ Find out the value of each clase. If at any point, a clause is False, it is unsa
 """
 def evaluate(cnf):
     for clause in cnf:
-        res = np.prod(clause)
-
-        if res == False:
+        # If no literal in the clause is True, the clause is False (OR logic)
+        if not np.any(clause):
             return False
+    return True
 
 """
 - Variables are represented by numbers ie. 1, 2, 3 for A, B, C
