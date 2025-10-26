@@ -15,6 +15,6 @@
 - **Completed** Evaluating CNF given a truth assignment 
 - **Completed** Writing Unit Tests for CNF Evaluator
 - **Completed** Writing Diary.md
-- **Started** Studying CDCL and DPLL
+- **Planning** Studying CDCL and DPLL
 - **Planning** To write a program that reads CNF files in DMACS format
 - **Challenges** included learning these new concepts and making sure there is enough time to work on the project
