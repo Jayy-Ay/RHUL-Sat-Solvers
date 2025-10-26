@@ -23,10 +23,10 @@ def scan_file(file_path):
             for literal in line.strip().split(" "):
                 if literal:
                     lit = int(literal)
-                    if lit == 0:  # 0 marks end of clause in DIMACS
+                    if lit == 0:            # 0 marks end of clause in DIMACS
                         break
                     clause.append(lit)
-            if clause:  # Only add non-empty clauses
+            if clause:                      # Only add non-empty clauses
                 res.append(clause)
     return np.array(res, dtype=int)
 
@@ -66,7 +66,7 @@ Find out the value of each clase. If at any point, a clause is False, it is unsa
 def evaluate(cnf):
     for clause in cnf:
         # If no literal in the clause is True, the clause is False (OR logic)
-        if not np.any(clause):
+        if not np.any(clause): 
             return False
     return True
 
