@@ -18,3 +18,13 @@
 - **Planning** Studying CDCL and DPLL
 - **Planning** To write a program that reads CNF files in DMACS format
 - **Challenges** included learning these new concepts and making sure there is enough time to work on the project
+
+### [Week 4] - Written in 10/26/2025
+- **Completed** Pseudo-Random Assignment Generator
+- **Compeleted** Hotfixing Early Deliverable: Basic CNF Truth Assignment Evaluater
+- **In Progress** Learning DPLL Algorithm: "Solving SAT... from ... DPLL" - Nieuwenhuis et. al.
+- **In Progress** Coding DPLL Algorithm
+- **Completed** Writing Diary.md
+- **Challenges** Understanding DPLL
+Notes:
+    I realised after reading the early deliverable that I needed to randomise the assingment given to the truth values. Furthurmore, I made a mistake. I need ot make sure to read the numbers first on the DIMAC file to identify the literal, then only check if that particular literal is negated. That will essensially solve the issue of a negation not being applied to the formula
