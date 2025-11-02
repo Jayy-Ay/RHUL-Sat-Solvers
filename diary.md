@@ -25,6 +25,15 @@
 - **In Progress** Learning DPLL Algorithm: "Solving SAT... from ... DPLL" - Nieuwenhuis et. al.
 - **In Progress** Coding DPLL Algorithm
 - **Completed** Writing Diary.md
-- **Challenges** Understanding DPLL
-Notes:
+- **Challenges** Understanding DPLL <br>
+**Notes:**
     I realised after reading the early deliverable that I needed to randomise the assingment given to the truth values. Furthurmore, I made a mistake. I need ot make sure to read the numbers first on the DIMAC file to identify the literal, then only check if that particular literal is negated. That will essensially solve the issue of a negation not being applied to the formula
+
+### [Week 5] - Written in 11/2/2025
+- **In Progress** Learning DPLL ALgorithm
+- **In Progress** DPLL Algorithm
+- **In Progress** Writing Interim Report
+- **Completed** Writing Diary.md
+- **Challenges** Time Constraints <br>
+**Notes:**
+    Mostly learning and writing has been done. Not much coding. This week, there was many exams and other graded courseworks. This heavily impacted my capacity to work on this project his week. Hoping to catch up in the following week
