@@ -1,0 +1,7 @@
+c Example CNF with pure literals (A ∨ B) ∧ (¬B ∨ C) ∧ (D ∨ A) ∧ (¬E ∨ B) ∧ (C ∨ ¬A)
+p cnf 5 5
+1 2 0
+-2 3 0
+4 1 0
+-5 2 0
+3 -1 0

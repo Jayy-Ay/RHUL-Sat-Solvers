@@ -1,27 +1,5 @@
 import numpy as np
 import os
-
-class ClassicalDPLLEvaluator:
-    def __init__(self, memory, cnf):
-        self.memory = memory
-        self.cnf = cnf
-
-    def unit_propagate(self):
-        return
-
-    def pure_literal(self):
-        return
-    
-    def decide(Self):
-        return
-    
-    def fail(self):
-        return
-    
-    def backtrack(self):
-        return
-    
-    
     
 def scan_file(file_path):
     res = []
@@ -43,6 +21,47 @@ def scan_file(file_path):
                 res.append(clause)
     return np.array(res, dtype=int)
 
+"""
+Modern DPLL Systems use Pure Literal step/transition rule as pre-processing instead for efficiency purposes. 
+This checks the entire formula. If there's a literal that is only ever positive or negative throughout, then just automatically assign the value (postive = True, negation/negative = False)
+"""
+def pure_literal(cnf):
+    assignment = {}
+    all_literals = set()
+
+    # Get all the unique literals in the formula
+    for clause in cnf:
+        for literal in clause:
+            all_literals.add(literal)
+
+    # Check for pure literals
+    for literal in all_literals:
+        if -literal not in all_literals:      # Pure Literal found
+            var = abs(literal)
+            if literal > 0:
+                assignment[var] = True
+            else:
+                assignment[var] = False
+    
+    print(f"Pure Literal Assignments: {assignment}")
+    return assignment
+
+def unit_propagate():
+    return
+
+def decide():
+    return
+
+def fail():
+    return
+
+def backtrack():
+    return
+
+def DPLL(formula, assignments, M):
+
+    return
+
 
 """
 - Variables are represented by numbers ie. 1, 2, 3 for A, B, C
@@ -52,17 +71,20 @@ def scan_file(file_path):
 """
 def main():
     rel_path = os.path.dirname(os.path.abspath(__file__))
-    cnf = scan_file(os.path.join(rel_path, "data", "demo.cnf"))
+    cnf = scan_file(os.path.join(rel_path, "data", "with_pure_literal.cnf"))
 
-    res = apply_assignment(cnf)
-    res = evaluate(res)
-    
-    if res == True: 
-        print("Formula is Satisfiable")
-        return True
-    if res == False:
-        print("Formula is Unsatisfiable")
-        return False
+    # Preprocessing: Check for pure literals, and auto assign them
+    assignments = pure_literal(cnf)
+    print(f"Initial Assignments from Pure Literals: {assignments}")
+
+    # res = DPLL(cnf, assignments, [])     # Formula, each literal assignments, and the DPLL decisions
+
+    # if res == True:
+    #     print("Formula is Satisfiable")
+    #     return True
+    # if res == False:
+    #     print("Formula is Unsatisfiable")
+    #     return False
 
 if __name__ == "__main__":
     main()

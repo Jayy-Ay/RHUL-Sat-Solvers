@@ -29,11 +29,16 @@
 **Notes:**
     I realised after reading the early deliverable that I needed to randomise the assingment given to the truth values. Furthurmore, I made a mistake. I need ot make sure to read the numbers first on the DIMAC file to identify the literal, then only check if that particular literal is negated. That will essensially solve the issue of a negation not being applied to the formula
 
-### [Week 5] - Written in 11/2/2025
+### [Week 5] - Written in 11/2/2025, 11/8/2025
+- **Completed** Writing Diary.md
+- **Completed** Supervisor Disicussion
+- **Completed** DPLL: Pure Literal Transition Rule/Step
 - **In Progress** Learning DPLL ALgorithm
 - **In Progress** DPLL Algorithm
 - **In Progress** Writing Interim Report
-- **Completed** Writing Diary.md
 - **Challenges** Time Constraints <br>
 **Notes:**
-    Mostly learning and writing has been done. Not much coding. This week, there was many exams and other graded courseworks. This heavily impacted my capacity to work on this project his week. Hoping to catch up in the following week
+    11/2/2025: Mostly learning and writing has been done. Not much coding. This week, there was many exams and other graded courseworks. This heavily impacted my capacity to work on this project his week. Hoping to catch up in the following week
+
+    11/8/2025: Trying to complete the DPLL within this weekend. Broken down DPLL into transition rules / methods / tasks
+
