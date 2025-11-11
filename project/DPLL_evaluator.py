@@ -1,6 +1,10 @@
 import numpy as np
 import os
-    
+
+
+"""
+This scans a DIMACS formatted CNF file and converts it into a 2D numpy array where each sub-array represents a clause and contains integers representing literals.
+"""
 def scan_file(file_path):
     res = []
     with open(file_path, "r") as file:
@@ -21,6 +25,7 @@ def scan_file(file_path):
                 res.append(clause)
     return np.array(res, dtype=int)
 
+
 """
 Modern DPLL Systems use Pure Literal step/transition rule as pre-processing instead for efficiency purposes. 
 This checks the entire formula. If there's a literal that is only ever positive or negative throughout, then just automatically assign the value (postive = True, negation/negative = False)
@@ -36,31 +41,76 @@ def pure_literal(cnf):
 
     # Check for pure literals
     for literal in all_literals:
-        if -literal not in all_literals:      # Pure Literal found
-            var = abs(literal)
+        if -literal not in all_literals:      # If there's no opposite polarity, it's a pure literal
             if literal > 0:
-                assignment[var] = True
+                assignment[literal] = True
             else:
-                assignment[var] = False
+                assignment[abs(literal)] = False
     
     print(f"Pure Literal Assignments: {assignment}")
     return assignment
 
-def unit_propagate():
-    return
+class Literal:
+    def __init__(self, value, assign=False, pure=False,decide=False):
+        self.value = value
+        self.pure = pure
+        self.assign = assign
+        self.decide = decide
 
-def decide():
-    return
 
-def fail():
-    return
+class DPLLEvaluator:
+    def __init__(self, formula, assignments):
+        self.formula = formula
+        self.assignments = assignments
 
-def backtrack():
-    return
 
-def DPLL(formula, assignments, M):
+    """
+    I hate long functions so this function is made to add assignments to literals. Accounds for NOT too. You will see me use this throughout the DPLL implementation
+    """
+    def assign_variable(self, literal):
+        literal = abs(literal)
+        if literal > 0:
+            self.assignments[literal] = True
+        else:
+            self.assignments[literal] = False
 
-    return
+
+    """
+    This function implements the Unit Propagation rule of DPLL. It scans through the formula for unit clauses (clauses with only one literal) or clauses where all but one literal are False, and assigns the necessary value to satisfy those clauses.
+    """
+    def unit_propagate(self):
+        for clause in self.formula:
+            # CASE 1: Find unit clauses
+            if len(clause) == 1:
+                # Assign the only literal in the unit clause to make the clause True
+                self.assign_variable(clause[0])
+            
+            # CASE 2: All literals but one are False
+            if len(clause) > 1:
+                false_count = 0
+                unassigned_literal = None
+                for literal in clause:
+                    val = abs(literal)
+                    if val in self.assignments:
+                        assign_val = self.assignments[val]
+                        if (literal > 0 and assign_val == False) or (literal < 0 and assign_val == True):
+                            false_count += 1
+                    else:
+                        unassigned_literal = literal
+
+                # If all but one literal are False, assign the unassigned literal to make the clause True
+                if false_count == len(clause) - 1 and unassigned_literal is not None:
+                    self.assign_variable(unassigned_literal)
+
+    
+    def decide():
+        return
+
+    def fail():
+        return
+
+    def backtrack():
+        return
 
 
 """
@@ -77,14 +127,15 @@ def main():
     assignments = pure_literal(cnf)
     print(f"Initial Assignments from Pure Literals: {assignments}")
 
-    # res = DPLL(cnf, assignments, [])     # Formula, each literal assignments, and the DPLL decisions
+    res = DPLL(cnf, assignments)     # Formula, each literal assignments, and the DPLL decisions
 
-    # if res == True:
-    #     print("Formula is Satisfiable")
-    #     return True
-    # if res == False:
-    #     print("Formula is Unsatisfiable")
-    #     return False
+    if res == True:
+        print("Formula is Satisfiable")
+        return True
+    if res == False:
+        print("Formula is Unsatisfiable")
+        return False
+
 
 if __name__ == "__main__":
     main()
