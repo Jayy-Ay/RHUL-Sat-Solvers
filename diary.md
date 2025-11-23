@@ -42,3 +42,17 @@
 
     11/8/2025: Trying to complete the DPLL within this weekend. Broken down DPLL into transition rules / methods / tasks
 
+### [Week 6] - Written in 11/23/2025
+- **Completed** Report: O Notation
+- **Completed** Report: Decisions Problems (Deterministic and Non-Deterministic)
+- **Completed** Meeting with Supervisor
+- **Completed** Writing Diary.md
+- **In Progress** Report: O Notation History
+- **In Progress** Report: DPLL Algorithm Pseudocode
+- **In Progress** Report: DPLL Algorithm Explaination
+- **In Progress** Report: DPLL Algorithm History
+- **In Progress** Writing Interim Report
+- **Revising**  Report: P, NP, NP-Hardness, NP-Completeness
+- **Revising**  Report: SAT Formal Definition
+- **Challenges** Time Constraints <br>
+

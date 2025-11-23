@@ -104,6 +104,7 @@ class DPLLEvaluator:
 
     
     def decide():
+        
         return
 
     def fail():
@@ -127,8 +128,9 @@ def main():
     assignments = pure_literal(cnf)
     print(f"Initial Assignments from Pure Literals: {assignments}")
 
-    res = DPLL(cnf, assignments)     # Formula, each literal assignments, and the DPLL decisions
-
+    DPLLevaluator = DPLLEvaluator(cnf, assignments)
+    res = DPLLevaluator.unit_propagate()
+    
     if res == True:
         print("Formula is Satisfiable")
         return True
