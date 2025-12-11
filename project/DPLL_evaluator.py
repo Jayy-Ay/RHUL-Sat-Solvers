@@ -80,13 +80,10 @@ class DPLLEvaluator:
     """
     def unit_propagate(self):
         for clause in self.formula:
-            # CASE 1: Find unit clauses
-            if len(clause) == 1:
-                # Assign the only literal in the unit clause to make the clause True
-                self.assign_variable(clause[0])
-            
-            # CASE 2: All literals but one are False
-            if len(clause) > 1:
+            if len(clause) == 1:                 # CASE 1: Find unit clauses
+                self.assign_variable(clause[0])  # Assign the only literal in the unit clause to make the clause True
+
+            if len(clause) > 1:                  # CASE 2: All literals but one are False
                 false_count = 0
                 unassigned_literal = None
                 for literal in clause:

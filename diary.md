@@ -56,7 +56,7 @@
 - **Revising**  Report: SAT Formal Definition
 - **Challenges** Time Constraints <br>
 
-### Written in 12/5/15
+### Written in 12/5/25
 - **Completed** Report: P, NP
 - **Completed** Report: Report: DPLL Algorithm Pseudocode (Diagagram Only)
 - **Completed** Writing Diary.md
@@ -69,3 +69,15 @@
 - **Challenges** External Responsibilities <br>
 **Notes**
     It has been a very stressful couple of weeks. The societies im managing are having many events that I must take care of. There has been a lot of pressure for me to perform in the badminton team since retrials nearing (January). I gotten more responnsibilities in my undergraduate research projects, I have to manage teams now. All modules are giving tasks or tests or courseworks due this and next week. I hope I can finish all of this in time.
+
+### Written in 12/11/25
+- **Completed** Report: P, NP, NP-Complete, NP-Hard
+- **Completed** Writing Diary.md
+- **Completed** Presentation / Viva
+- **Completed** DPLL Algorithm Explaination
+- **Revising** Report: O-Notation
+- **Revising** Report: Determinism
+- **Revising** Report: CNF
+- **In Progress** Report: DPLL Algorithm Pseudocode
+- **In Progress** Report: DPLL Algorithm History
+- **Challenges** Time Constraints
