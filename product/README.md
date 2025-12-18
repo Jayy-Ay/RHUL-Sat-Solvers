@@ -5,12 +5,14 @@ cd PROJECT/product
 ```
 
 #### CNF Evaluator
+This is part of the early deliverables
 ```bash
 python cnf_evaluator.py data/demo.cnf
 ```
 Alternatively, you may press the start/run button on your IDE
 
 #### DPLL Evaluator
+This is part of the early deliverables
 ```bash
 python DPLL_evaluator.py
 ```
@@ -29,8 +31,7 @@ python -m pytest test/test_DPLL_evaluator.py -v
 ```
 
 ## Documentation
-
-See the [`documents/`](documents/) folder for additional documentation and demo videos
+See the documents folder for additional documentation and demo videos
 
 ---
 
