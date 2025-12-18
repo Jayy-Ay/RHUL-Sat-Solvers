@@ -112,5 +112,5 @@ python -m pytest test/
 
 ---
 
-*Last Updated: October 25, 2025* <br>
+*Last Updated: December 18, 2025* <br>
 *Author: Jared Tan*
