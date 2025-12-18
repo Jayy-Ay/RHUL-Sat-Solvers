@@ -99,16 +99,7 @@ PROJECT/
 ```
 
 ## How to Use
-
-### Running the CNF Evaluator
-```bash
-python cnf_evaluator.py data/demo.cnf
-```
-
-### Running Tests
-```bash
-python -m pytest test/
-```
+Read the README.md within the product folder
 
 ---
 
