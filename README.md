@@ -5,7 +5,7 @@ This repository has been created to store your final year project.
 You may edit it as you like, but please do not remove the default topics or the project members list. These need to stay as currently defined in order for your supervisor to be able to find your project.
 
 A markdown file explains your repository and how to deploy your code.
-
+<!-- 
 ## Project Deliverables Checklist
 
 ### Early Deliverables
@@ -76,18 +76,26 @@ A markdown file explains your repository and how to deploy your code.
   - [ ] Benchmark library results analysis
   - [ ] Algorithm suitability conclusions
   - [ ] Performance in different situations
-  - [ ] Future improvement suggestions
+  - [ ] Future improvement suggestions -->
 
 ## Current Project Structure
 
 ```
 PROJECT/
-├── README.md              # This file
-├── cnf_evaluator.py      # CNF evaluation implementation
-├── data/
-│   └── demo.cnf          # Sample CNF file
-└── test/
-    └── test_cnf_evaluator.py  # Unit tests
+├── README.md                    # This file
+├── diary.md                     # Development diary and progress log
+├── documents/
+│   └── README.md               # Documentation folder
+└── product/
+    ├── cnf_evaluator.py        # CNF evaluation implementation
+    ├── DPLL_evaluator.py       # DPLL algorithm implementation
+    ├── README.md               # Product documentation
+    ├── data/
+    │   ├── demo.cnf            # Sample CNF file
+    │   └── with_pure_literal.cnf # CNF file for pure literal testing
+    └── test/
+        ├── test_cnf_evaluator.py  # CNF evaluator unit tests
+        └── test_DPLL_evaluator.py # DPLL evaluator unit tests
 ```
 
 ## How to Use
