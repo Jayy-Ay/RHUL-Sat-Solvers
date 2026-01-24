@@ -1,0 +1,12 @@
+image: python:latest
+
+stages:
+  - validate
+
+test_structure:
+  stage: validate
+  script:
+    - test -d documents
+    - test -d product
+    - test -d product/data
+    - test -d product/test
