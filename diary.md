@@ -83,3 +83,16 @@
 - **In Progress** Report: Worked Example
 - **In Progress** Report: Introspective
 - **Challenges** Time Constraints
+
+# Term 2
+
+### Written in 24/01/26
+- **Completed** Merging of branch
+- **Completed** Revision of parts of the report
+- **Completed** Extremely Basic CICD
+- **Completed** Initialized CDCL files
+- **In Progress** Code CDCL
+- **In Progress** Report CDCL
+- **Challenges** Hardware Malfunction
+**Notes**
+    I realised that i've written a lot of helpful READMEs but it was in the 4-Integrate-DPLL branch. I've merged it now. On another note, i realised that CDCL is pretty similar to DPLL, just now needing some extra functions as it has a different method to "learn". In regard to challenges, a capcitor in my laptop charger sparked and short circuited my entire charger. I must wait until the 26th. Using the school loan PCs is extremely inefficient and time-wasting.
