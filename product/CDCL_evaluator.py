@@ -70,6 +70,74 @@ def assign(lit, polarity, forced_class=None, decision=False, raw=False): # No sp
     else:
         assignment_table[val] = not polarity
 
-    partial_assignment.append((val, decision, forced_class))
-    decision_level_table[val] = curr_decision_level
-    reason_table[val] = forced_class if not decision else None
+    partial_assignment.append((val, decision, forced_class)) # Store the assignment along with whether it's a decision and the clause that forced it (if applicable)
+    decision_level_table[val] = curr_decision_level # Assign the current decision level to the variable
+    reason_table[val] = forced_class if not decision else None # If it's a decision, it has no reason clause, otherwise store the clause that forced the assignmen
+
+"""
+This step is considered as Pre-Processing. This  goes through the formula and tracks seen positive and negative literals using sets. If there's 'a literal that appears only in one form (+ve OR -ve), add that to assignment table. +ve are assigned to True, -ve are assigned to False. Leave N/A literals as None (unassigned).
+"""
+def pure_literal():
+    global formula
+    global assignment_table
+    
+    pos_seen = set()
+    neg_seen = set()
+    for clause in formula:
+        for lit in clause:
+            if lit > 0:
+                pos_seen.add(lit)
+            else:
+                neg_seen.add(abs(lit)) # Store the var number
+    
+    # Check for pure literals and assign using the assign() function
+    # Pure literals are not decisions - they're forced at decision level 0
+    for lit in assignment_table.keys():
+        if lit in pos_seen and lit not in neg_seen:   # Only seen as +ve
+            assign(lit, True, decision=False, raw=True)
+        elif lit in neg_seen and lit not in pos_seen: # Only seen as -ve
+            assign(lit, False, decision=False, raw=True)
+
+
+"""
+This function implements the Unit Propagation rule/Boolean Constraint Propagation (BCP). It repeatedly scans through the formula for unit clauses or clauses where all but one literal are False, and assigns the necessary value to satisfy. Continues until a no more propagations possible. Note that all propagations happen at the current decision level.
+"""
+def unit_propagate():
+    global formula
+    global assignment_table
+    
+    # Continue propagating until no more changes are made
+    propagated = True
+    while propagated:
+        propagated = False
+        
+        for clause in formula:
+            # CASE 1: Unit clauses. Assign the only literal in the unit clause to make the clause True
+            if len(clause) == 1:
+                lit = clause[0]
+                val = abs(lit)
+                if assignment_table[val] is None:  # Only assign if not already assigned
+                    assign(lit, True, clause)
+                    propagated = True
+            
+            # CASE 2: All literals but one are False
+            num_false = 0             # Number of "Falses" in the clause
+            num_unassigned = 0        # Number of unassigned literals
+            lonely_lit = None         # The only unassigned literal in the clause
+            clause_satisfied = False  # Check if clause is already satisfied
+            
+            for lit in clause:
+                val = abs(lit)
+                if assignment_table[val] is None:
+                    num_unassigned += 1
+                    lonely_lit = lit
+                elif (lit > 0 and assignment_table[val] is True) or (lit < 0 and assignment_table[val] is False):
+                    clause_satisfied = True  # At least 1 literal is true, clause is satisfied
+                    break
+                else: # Literal is assigned but does not satisfy the clause, count as false
+                    num_false += 1
+            
+            # If exactly one unassigned literal and all others are false (and clause not satisfied)
+            if not clause_satisfied and num_unassigned == 1 and lonely_lit is not None:
+                assign(lonely_lit, True, clause)
+                propagated = True
