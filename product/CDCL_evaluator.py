@@ -141,3 +141,23 @@ def unit_propagate():
             if not clause_satisfied and num_unassigned == 1 and lonely_lit is not None:
                 assign(lonely_lit, True, clause)
                 propagated = True
+
+
+"""
+Make a decision on an unassigned literal by assigning it a default polarity (True or False). This function scans the assignment table for the first unassigned literal and assigns it the specified default polarity, marking it as a decision literal. This also increments the decision level.
+- default_polarity: The boolean value to assign to the chosen literal (True or False)
+"""
+def decide(default_polarity=True):
+    global assignment_table
+    global decision_level_table
+    global curr_decision_level
+
+    curr_decision_level += 1 # Increase by 1
+
+    # Find the first found unassigned literal to make a decision on
+    for lit, val in assignment_table.items():
+        if val is None:
+            assign(lit, default_polarity, decision=True)  # mark as decision literal (arbitrarily choosing 'default_polarity' value)
+            break
+
+    return partial_assignment, assignment_table
