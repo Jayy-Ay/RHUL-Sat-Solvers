@@ -97,8 +97,16 @@
 **Notes**
     I realised that i've written a lot of helpful READMEs but it was in the 4-Integrate-DPLL branch. I've merged it now. On another note, i realised that CDCL is pretty similar to DPLL, just now needing some extra functions as it has a different method to "learn". In regard to challenges, a capcitor in my laptop charger sparked and short circuited my entire charger. I must wait until the 26th. Using the school loan PCs is extremely inefficient and time-wasting.
 
-### Written in 2/8/26
+### Written in 08/02/26
 - **Completed** Initialiization of FYP Report
+- **In Progress** CDCL Program
+- **In Progress** CDCL Code
+- **In Progress** Differentiating Classical and Modern DPLL
+- **Challenges** Learning Speed
+**Notes**
+    Learning CDCL at the moment therefore there will be momuntary slow progress. Also, unit propagation is sometimes called boolean constraint propagation (BCP)
+
+### Written in 22/02/26
 - **In Progress** CDCL Program
 - **In Progress** CDCL Code
 - **In Progress** Differentiating Classical and Modern DPLL
