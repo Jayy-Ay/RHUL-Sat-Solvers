@@ -113,3 +113,12 @@
 - **Challenges** Learning Speed
 **Notes**
     Learning CDCL at the moment therefore there will be momuntary slow progress. Also, unit propagation is sometimes called boolean constraint propagation (BCP)
+
+### Written in 28/02/26
+- **Completed** Final Report Writing: Partial Assignment
+- **Completed** Final Report Writing: Total Assignment
+- **Completed** Final Report Writing: Descision Level
+- **In Progress** CDCL Writing
+- **In Progress** CDCL Code
+- **In Progress** Differentiating Classical and Modern DPLL
+- **Challenges** Time Constraints
