@@ -122,3 +122,9 @@
 - **In Progress** CDCL Code
 - **In Progress** Differentiating Classical and Modern DPLL
 - **Challenges** Time Constraints
+
+### Written in 08/03/26
+- **In Progress** CDCL Writing
+- **In Progress** CDCL Code
+- **In Progress** Differentiating Classical and Modern DPLL
+- **Challenges** Time Constraints
