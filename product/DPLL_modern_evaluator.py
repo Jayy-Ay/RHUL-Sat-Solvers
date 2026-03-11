@@ -1,12 +1,17 @@
+"""
+Modern DPLL Algorithm Implementation
+- Uses chronological backtracking
+- Uses pure literal elimination ONLY as a pre-processing step before the main search
+"""
 import numpy as np
 import os
 
-formula = np.array([])
+formula = []
 assignment_table = dict()
 partial_assignment = [] # (literal, is_decision) pairs
 
 """
-This scans a DIMACS formatted CNF file and converts it into a 2D numpy array where each sub-array represents a clause and contains integers representing literals.
+This scans a DIMACS formatted CNF file and converts it into a 2D list where each sub-list represents a clause and contains integers representing literals.
 +ve integers represent literals (e.g., 1 for A). -ve integers represent negated literals (e.g., -1 for ¬A). Each clause is terminated by a 0 in the DIMACS format.
 - file_path: Path to the .cnf DIMACS file
 """
@@ -210,6 +215,7 @@ def fail():
 
 
 """
+Modern DPLL Main Loop - Pure literal elimination is applied ONLY as a pre-processing step before the main search loop begins.
 - Variables are represented by numbers ie. 1, 2, 3 for A, B, C
 - Clauses are represented by brackets, in which contain OR eg. [1,2] = A ∨ B
 - Formulas with clauses are an array which contains AND eg. [[1],[2]] = A ∧ B
@@ -224,7 +230,7 @@ def main():
     path = os.path.dirname(os.path.abspath(__file__))                 # Get the path of the CNF file
     scan_file(os.path.join(path, 'data', 'with_pure_literal.cnf'))    # Initialize array formula from CNF in DIMACS format
     initialize_assignment()                                           # Initialize assignment table
-    pure_literal()                                                    # Get pure literals from formula
+    pure_literal()                                                    # Modern: pure literal applied ONLY here as pre-processing
     unit_propagate()                                                  # Apply unit propagation
     
     # DPLL LOOP
