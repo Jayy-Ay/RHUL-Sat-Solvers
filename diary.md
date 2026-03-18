@@ -128,3 +128,9 @@
 - **In Progress** CDCL Code
 - **In Progress** Differentiating Classical and Modern DPLL
 - **Challenges** Time Constraints
+
+### Written in 015/03/26
+- **In Progress** CDCL Writing
+- **Completed** DPLL Classical (For Benchmarking)
+- **Completed** DPLL Modern (For Benchmarking)
+- **Challenges** Time Constraints
