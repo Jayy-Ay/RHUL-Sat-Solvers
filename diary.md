@@ -83,3 +83,54 @@
 - **In Progress** Report: Worked Example
 - **In Progress** Report: Introspective
 - **Challenges** Time Constraints
+
+# Term 2
+
+### Written in 24/01/26
+- **Completed** Merging of branch
+- **Completed** Revision of parts of the report
+- **Completed** Extremely Basic CICD
+- **Completed** Initialized CDCL files
+- **In Progress** Code CDCL
+- **In Progress** Report CDCL
+- **Challenges** Hardware Malfunction
+**Notes**
+    I realised that i've written a lot of helpful READMEs but it was in the 4-Integrate-DPLL branch. I've merged it now. On another note, i realised that CDCL is pretty similar to DPLL, just now needing some extra functions as it has a different method to "learn". In regard to challenges, a capcitor in my laptop charger sparked and short circuited my entire charger. I must wait until the 26th. Using the school loan PCs is extremely inefficient and time-wasting.
+
+### Written in 08/02/26
+- **Completed** Initialiization of FYP Report
+- **In Progress** CDCL Program
+- **In Progress** CDCL Code
+- **In Progress** Differentiating Classical and Modern DPLL
+- **Challenges** Learning Speed
+**Notes**
+    Learning CDCL at the moment therefore there will be momuntary slow progress. Also, unit propagation is sometimes called boolean constraint propagation (BCP)
+
+### Written in 22/02/26
+- **In Progress** CDCL Program
+- **In Progress** CDCL Code
+- **In Progress** Differentiating Classical and Modern DPLL
+- **Challenges** Learning Speed
+**Notes**
+    Learning CDCL at the moment therefore there will be momuntary slow progress. Also, unit propagation is sometimes called boolean constraint propagation (BCP)
+
+### Written in 28/02/26
+- **Completed** Final Report Writing: Partial Assignment
+- **Completed** Final Report Writing: Total Assignment
+- **Completed** Final Report Writing: Descision Level
+- **In Progress** CDCL Writing
+- **In Progress** CDCL Code
+- **In Progress** Differentiating Classical and Modern DPLL
+- **Challenges** Time Constraints
+
+### Written in 08/03/26
+- **In Progress** CDCL Writing
+- **In Progress** CDCL Code
+- **In Progress** Differentiating Classical and Modern DPLL
+- **Challenges** Time Constraints
+
+### Written in 015/03/26
+- **In Progress** CDCL Writing
+- **Completed** DPLL Classical (For Benchmarking)
+- **Completed** DPLL Modern (For Benchmarking)
+- **Challenges** Time Constraints
