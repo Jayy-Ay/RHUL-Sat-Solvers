@@ -8,6 +8,18 @@
 
 An in-progress final year project focused on the design, implementation, and evaluation of SAT solving techniques, starting from CNF parsing and formula evaluation and progressing toward DPLL-based solving and more advanced methods such as CDCL.
 
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Focus Areas](#focus-areas)
+- [Goals and Scope](#goals-and-scope)
+- [Current Progress](#current-progress)
+- [Current Repository Structure](#current-repository-structure)
+- [How to Use](#how-to-use)
+- [Planned Work and Roadmap](#planned-work-and-roadmap)
+- [Documentation](#documentation)
+- [Author](#author)
+
 ## Project Overview
 
 This repository documents both the software implementation and technical development process for a SAT solver project. The work is structured to combine theoretical understanding with practical solver engineering, with an emphasis on correctness, testability, and iterative improvement.
