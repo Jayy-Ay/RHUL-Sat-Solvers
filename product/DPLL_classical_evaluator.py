@@ -76,7 +76,7 @@ def assign(lit, polarity, decision=False, raw=False): # No spacing between the "
 
     partial_assignment.append((val, decision)) # Track partial assignments with decision flag
     print(f"assign(): {lit} = {assignment_table[val]}")
-    return assignment_table
+    return assignment_table, partial_assignment # For testing purposes
 
 
 """

@@ -50,6 +50,7 @@ def initialize_tables():
             assignment_table[literal] = None
             decision_level_table[literal] = 0
             reason_table[literal] = None
+    return assignment_table, decision_level_table, reason_table # For testing purpsoes
 
 
 """
@@ -80,6 +81,7 @@ def assign(lit, polarity, forced_class=None, decision=False, raw=False): # No sp
     partial_assignment.append((val, decision, forced_class)) # Assignment, whether it's a decision, the clause that forced it
     decision_level_table[val] = curr_decision_level          # Assign current decision level to the lit
     reason_table[val] = forced_class                         # Store the clause that forced the assignment (if any)
+    return assignment_table, decision_level_table, reason_table # For testing purposes
 
 
 """
@@ -105,6 +107,7 @@ def pure_literal():
             assign(lit, True, decision=False, raw=True)
         elif lit in neg_seen and lit not in pos_seen: # Only seen as -ve
             assign(lit, False, decision=False, raw=True)
+    return assignment_table # For testing purposes
 
 
 """
@@ -152,6 +155,7 @@ def unit_propagate():
 
         if not is_clause_modified:
             break
+    return assignment_table # For testing purposes
 
 """
 Make a decision on an unassigned literal by assigning it a default polarity (True or False). This function scans the assignment table for the first unassigned literal and assigns it the specified default polarity, marking it as a decision literal. This also increments the decision level.
@@ -169,8 +173,7 @@ def decide(default_polarity=True):
         if val is None:
             assign(lit, default_polarity, decision=True)  # Mark as decision literal (arbitrarily choosing 'default_polarity' value)
             break
-
-    return partial_assignment, assignment_table
+    return assignment_table, decision_level_table, curr_decision_level # For testing purposes
 
 
 """
@@ -201,7 +204,6 @@ def check():
         if all_assigned and not clause_satisfied:
             print(f"check(): Conflict detected in clause {clause}")
             return True, clause
-
     return False, None
     
 """
@@ -251,6 +253,7 @@ def explain(conflict_clause):
 
     backjump(backjump_level)
     learn(learned_clauses)
+    return learned_clauses, backjump_level # For testing purposes
 
 """
 This function backjumps to a specific decision level by unassigning all literals assigned at levels above the target level. If no target level is specified, it backjumps to the most recent decision literal. If there are no decision literals to backjump to, it returns False indicating that the formula is unsatisfiable.Note that it flips the decision literal, and decreasing the current decision level.
@@ -290,6 +293,7 @@ def backjump(target_level=None):
             
             if is_decision:
                 curr_decision_level -= 1
+    return partial_assignment, assignment_table, decision_level_table, reason_table, curr_decision_level # For testing purposes
 
 
 """
@@ -299,7 +303,7 @@ def learn(learned_clause):
     global formula
     formula.append(learned_clause) # Add the learned clause to the formula
     print(f"learn(): Learned new clause {learned_clause} added to formula")
-    
+    return learned_clause # For testing purposes
 
 """
 Main CDCL loop
@@ -324,7 +328,7 @@ def CDCL():
             # Conflict at decision level 0 means formula is UNSATISFIABLE
             if curr_decision_level == 0:
                 print("CDCL(): Formula is UNSATISFIABLE - Conflict at decision level 0")
-                return False, partial_assignment, assignment_table
+                return False, partial_assignment, assignment_table, decision_level_table, reason_table, curr_decision_level # For testing purposes
                 
             # EXPLAIN - Conflict analysis, backjump, and learn
             explain(conflict_clause)
@@ -333,7 +337,7 @@ def CDCL():
         # CHECK if all variables are assigned (SATISFIABLE)
         if all(val is not None for val in assignment_table.values()):
             print("CDCL(): Formula is SATISFIABLE")
-            return True, partial_assignment, assignment_table
+            return True, partial_assignment, assignment_table # For testing purposes
             
         # DECIDE - Make a decision on unassigned variable
         decide()
