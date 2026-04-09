@@ -5,9 +5,8 @@ Then "python -m pytest test/test_CDCL_classical_evaluator.py -v"
 import os
 import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent.parent))
-import product.CDCL_classical_evaluator as CDCL_classical_evaluator
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from product.solver import CDCL_classical_evaluator
 
 
 # Reset all CDCL global state before each test.
@@ -31,7 +30,7 @@ def test_scan_file():
     assert cnf_formula == [[1, 2], [-2, 3], [4, 1], [-5, 2], [3, -1]]
 
 
-# Test initialize_tables creates all tables for discovered variables.
+# Test initialize_tables creates all tables for discovered vars.
 def test_initialize_tables():
     _reset_cdcl_state()
     CDCL_classical_evaluator.formula = [[1, -2], [2, 3], [-3]]
@@ -43,7 +42,7 @@ def test_initialize_tables():
     assert reasons == {1: None, 2: None, 3: None}
 
 
-# Test assigning positive literal.
+# Test assigning positive lit.
 def test_assign_positive_literal():
     _reset_cdcl_state()
     CDCL_classical_evaluator.assignment_table = {1: None}
@@ -58,7 +57,7 @@ def test_assign_positive_literal():
     assert CDCL_classical_evaluator.partial_assignment == [(1, False, None)]
 
 
-# Test assigning negative literal with polarity handling.
+# Test assigning negative lit with polarity handling.
 def test_assign_negative_literal():
     _reset_cdcl_state()
     CDCL_classical_evaluator.assignment_table = {1: None}
@@ -102,7 +101,7 @@ def test_assign_decision_with_reason():
     assert CDCL_classical_evaluator.partial_assignment == [(3, True, forcing_clause)]
 
 
-# Test pure literal preprocessing assigns pure variables only.
+# Test pure lit preprocessing assigns pure vars only.
 def test_pure_literal_assigns_pure_variables():
     _reset_cdcl_state()
     CDCL_classical_evaluator.formula = [[1, 2], [1, -3], [-3, 2], [4]]
@@ -131,7 +130,7 @@ def test_unit_propagate_unit_clause():
     assert assignment_table[1] is True
 
 
-# Test propagation where all but one literal are false.
+# Test propagation where all but one lit are false.
 def test_unit_propagate_forced_assignment():
     _reset_cdcl_state()
     CDCL_classical_evaluator.formula = [[1, 2, 3]]
@@ -199,9 +198,9 @@ def test_learn_appends_clause():
 def test_backjump_empty_returns_false():
     _reset_cdcl_state()
 
-    result = CDCL_classical_evaluator.backjump()
+    res = CDCL_classical_evaluator.backjump()
 
-    assert result is False
+    assert res is False
 
 
 # Test backjump to target level clears higher-level assignments.
@@ -248,9 +247,9 @@ def test_cdcl_satisfiable_formula():
     _reset_cdcl_state()
     CDCL_classical_evaluator.formula = [[1], [2]]
 
-    result, partial_assignment, assignment_table = CDCL_classical_evaluator.CDCL()
+    res, partial_assignment, assignment_table = CDCL_classical_evaluator.CDCL()
 
-    assert result is True
+    assert res is True
     assert assignment_table[1] is True
     assert assignment_table[2] is True
     assert len(partial_assignment) >= 2
@@ -261,9 +260,9 @@ def test_cdcl_unsatisfiable_formula_level_zero_conflict():
     _reset_cdcl_state()
     CDCL_classical_evaluator.formula = [[1], [-1]]
 
-    result, partial_assignment, assignment_table, decision_levels, reasons, curr_level = CDCL_classical_evaluator.CDCL()
+    res, partial_assignment, assignment_table, decision_levels, reasons, curr_level = CDCL_classical_evaluator.CDCL()
 
-    assert result is False
+    assert res is False
     assert curr_level == 0
     assert isinstance(partial_assignment, list)
     assert isinstance(assignment_table, dict)
