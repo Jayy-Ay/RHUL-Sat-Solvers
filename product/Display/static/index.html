@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAT Solver Visualizer</title>
+    <meta
+      name="description"
+      content="Interactive SAT solver visualization platform for comparing DPLL and CDCL traces step by step."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css?v=20260409" />
+  </head>
+  <body>
+    <div class="page-backdrop"></div>
+    <div id="app">
+      <div class="boot-card">
+        <strong>Loading SAT visualizer...</strong>
+        <p>If this stays on screen, the frontend scripts did not finish booting.</p>
+      </div>
+    </div>
+    <script src="/static/vendor/react.production.min.js"></script>
+    <script src="/static/vendor/react-dom.production.min.js"></script>
+    <script src="/static/vendor/htm.umd.js"></script>
+    <script type="module" src="/static/app.js?v=20260409"></script>
+  </body>
+</html>
