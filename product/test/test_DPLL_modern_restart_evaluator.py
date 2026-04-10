@@ -14,7 +14,6 @@ def _reset_state():
     DPLL_restart_evaluator.assignment_table = {}
     DPLL_restart_evaluator.partial_assignment = []
     DPLL_restart_evaluator.reason_table = {}
-    DPLL_restart_evaluator.origin_table = {}
     DPLL_restart_evaluator.trace_collector = None
 
 
@@ -66,6 +65,19 @@ def test_solve_formula_unsat():
     assert res["satisfiable"] is False
     assert res["res"] is False
     assert res["res"] is res["satisfiable"]
+
+
+# Regression test: backtrack path must not touch trace_collector.events when tracing is disabled.
+def test_solve_formula_backtrack_without_trace():
+    _reset_state()
+
+    # This formula creates a conflict after a decision and forces backtracking.
+    formula = [[1, 2], [-1, 2], [1, -2], [-1, -2]]
+    res = DPLL_restart_evaluator.solve_formula(formula, trace_enabled=False)
+
+    assert res["satisfiable"] is False
+    assert res["res"] is False
+    assert isinstance(res["trace"], list)
 
 
 # Test restart emits a restart trace event when tracing is enabled.

@@ -13,30 +13,28 @@ formula = []            # List of clauses, -ve means negation
 assignment_table = {}   # Table for lit and their assignments
 partial_assignment = [] # (lit, decision_level) pairs for the current assignment stack
 reason_table = {}       # Table mapping each lit to the clause that caused its assignment
-origin_table = {}       # Table mapping each lit to "decision" or "propagation"
 trace_collector = None  # To trace events for the website visualiser
 
 
 """Clear all module-level solver state so each run starts fresh."""
 def reset_state():
-    global formula, assignment_table, partial_assignment, reason_table, origin_table, trace_collector
+    global formula, assignment_table, partial_assignment, reason_table, trace_collector
     formula = []
     assignment_table = {}
     partial_assignment = []
     reason_table = {}
-    origin_table = {}
     trace_collector = None
 
 
 """Build the current website snapshot from the live solver state. This is called by the trace collector when capturing events for the visualiser"""
 def _snapshot_state():
-    return build_dpll_snapshot(formula, assignment_table, partial_assignment, reason_table, origin_table)
+    return build_dpll_snapshot(formula, assignment_table, partial_assignment, reason_table)
 
 
 """Initialize tracing for this solver run."""
-def _set_trace_collector():
+def _set_trace_collector(enabled=True):
     global trace_collector
-    trace_collector = create_trace_collector(True, "brute_force", "Brute Force", _snapshot_state, TraceCollector)
+    trace_collector = create_trace_collector(enabled, "brute_force", "Brute Force", _snapshot_state, TraceCollector)
 
 
 """Small wrapper so solver code can emit events in one line"""
@@ -63,16 +61,14 @@ def load_formula(clauses):
 
 """Create assignment/reason/origin tables for every var seen in the formula."""
 def initialize_assignment():
-    global assignment_table, reason_table, origin_table
+    global assignment_table, reason_table
     assignment_table = {}
     reason_table = {}
-    origin_table = {}
     for clause in formula:  # Iterate over all clauses and lits to find all vars
         for lit in clause:  # Iterate over lits in the clause
             var = abs(lit)
             assignment_table[var] = None
             reason_table[var] = None
-            origin_table[var] = None
     return assignment_table
 
 
@@ -104,15 +100,14 @@ def _apply_complete_assignment(vars, vals):
     for var, val in zip(vars, vals): # Update the global assignment table with the current assignment
         assignment_table[var] = val
         reason_table[var] = None
-        origin_table[var] = "decision"
         partial_assignment.append((var, True))
 
 
 """Main brute-force loop. This explores all combinations in a deterministic order and stops at the first
 satisfying assignment."""
-def brute_force():
+def brute_force(*, trace_enabled=True):
     initialize_assignment()
-    _set_trace_collector()                 # Get sorted list of
+    _set_trace_collector(trace_enabled)    # Get sorted list of
     vars = sorted(assignment_table.keys()) # Get sorted list of vars for deterministic assignment order
     total_assignments = 2 ** len(vars)     # Total combinations of True/False for the vars
 
@@ -173,12 +168,12 @@ def brute_force():
 
 
 """Website-facing wrapper that returns the standard solver payload. This is the function the website visualiser will call to run this solver. Note: build_summary is a helper that constructs the summary string shown in the visualiser's sidebar based on the trace and final result"""
-def solve_formula(clauses):
+def solve_formula(clauses, *, trace_enabled=True):
     reset_state()
     load_formula(clauses)
-    res = brute_force()           
+    res = brute_force(trace_enabled=trace_enabled)
     satisfiable = res[0] is True   # Whether formula is satisfiable
-    trace = trace_collector.events # Get trace events captured during solving to include in the payload
+    trace = trace_collector.events if trace_collector is not None else [] # Get trace events captured during solving to include in the payload
     final_result = satisfiable
     return {
         "solver_id": "brute_force",
@@ -191,6 +186,6 @@ def solve_formula(clauses):
 
 
 """Convenience wrapper for file-based solving. This is useful for testing and can be called from the command line. The website visualiser will call solve_formula() directly with in-memory clauses, so this wrapper is not used by the visualiser but is still helpful for standalone testing"""
-def solve_file(file_path):
+def solve_file(file_path, *, trace_enabled=False):
     clauses = scan_file(file_path)
-    return solve_formula(clauses)
+    return solve_formula(clauses, trace_enabled=trace_enabled)

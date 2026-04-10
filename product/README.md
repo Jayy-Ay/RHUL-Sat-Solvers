@@ -1,39 +1,31 @@
-### Running the Applications
-Make sure to navigate to the product directory:
+## Product Module
+
+This directory contains the SAT solver implementations that power the visualiser:
+
+- `solver/brute_force_evaluator.py`
+- `solver/DPLL_classical_evaluator.py`
+- `solver/DPLL_modern_evaluator.py`
+- `solver/DPLL_modern_restart_evaluator.py`
+- `solver/CDCL_classical_evaluator.py`
+- `solver/CDCL_restart_evaluator.py`
+- `solver/cnf_evaluator.py`
+- `util/trace_schema.py`
+
+## What Changed For The Visualiser
+
+The solver files now expose shared `solve_formula(...)` entry points and structured trace output so the website can show solver behaviour step by step. The solver implementations are still kept separate and are called directly by the backend adapter layer.
+
+## Running A Solver File Directly
+
+From the repository root or from inside `product/`:
+
 ```bash
-cd PROJECT/product
+python product/solver/DPLL_classical_evaluator.py
+python product/solver/DPLL_modern_evaluator.py
+python product/solver/CDCL_classical_evaluator.py
+python product/solver/CDCL_restart_evaluator.py
 ```
 
-#### CNF Evaluator
-This is part of the early deliverables
-```bash
-python cnf_evaluator.py data/demo.cnf
-```
-Alternatively, you may press the start/run button on your IDE
+## Running The Full Website
 
-#### DPLL Evaluator
-This is part of the early deliverables
-```bash
-python DPLL_evaluator.py
-```
-Alternatively, you may press the start/run button on your IDE
-
-### Running Tests
-From the product directory:
-```bash
-python -m pytest test/ -v
-```
-
-Or run specific test files:
-```bash
-python -m pytest test/test_cnf_evaluator.py -v
-python -m pytest test/test_DPLL_evaluator.py -v
-```
-
-## Documentation
-See the documents folder for additional documentation and demo videos
-
----
-
-*Last Updated: December 18, 2025* <br> 
-*Author: Jared Tan*
+Use the root-level instructions in [`README.md`](/home/ja/Workspace/FYP-Actual/README.md).

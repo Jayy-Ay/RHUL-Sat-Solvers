@@ -15,7 +15,6 @@ def _reset_state():
     brute_force_evaluator.assignment_table = {}
     brute_force_evaluator.partial_assignment = []
     brute_force_evaluator.reason_table = {}
-    brute_force_evaluator.origin_table = {}
     brute_force_evaluator.trace_collector = None
 
 

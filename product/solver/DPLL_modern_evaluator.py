@@ -12,30 +12,28 @@ formula = []                 # List of clauses, -ve means negation
 assignment_table = {}        # Table for lit and their assignments
 partial_assignment = []      # (lit, is_decision) pairs for the current assignment stack
 reason_table = {}            # Table mapping each lit to the clause that caused its assignment
-origin_table = {}            # Table mapping each lit to assignment origin (decision/propagation/etc.)
 trace_collector = None       # To trace events for the website visualiser
 
 
 """Clear all module-level solver state so each run starts fresh."""
 def reset_state():
-    global formula, assignment_table, partial_assignment, reason_table, origin_table, trace_collector
+    global formula, assignment_table, partial_assignment, reason_table, trace_collector
     formula = []
     assignment_table = {}
     partial_assignment = []
     reason_table = {}
-    origin_table = {}
     trace_collector = None
 
 
 """Build the current website snapshot from live solver state for tracing."""
 def _snapshot_state():
-    return build_dpll_snapshot(formula, assignment_table, partial_assignment, reason_table, origin_table)
+    return build_dpll_snapshot(formula, assignment_table, partial_assignment, reason_table)
 
 
 """Initialize tracing for this solver run."""
-def _set_trace_collector():
+def _set_trace_collector(enabled=True):
     global trace_collector
-    trace_collector = create_trace_collector(True, "dpll_modern", "DPLL Modern", _snapshot_state, TraceCollector)
+    trace_collector = create_trace_collector(enabled, "dpll_modern", "DPLL Modern", _snapshot_state, TraceCollector)
 
 
 """Small wrapper so solver code can emit events in one line."""
@@ -59,15 +57,13 @@ def load_formula(clauses):
 
 """Create assignment/reason/origin tables for every var seen. Starts as None which means not assigned yet."""
 def initialize_assignment():
-    global assignment_table, reason_table, origin_table
+    global assignment_table, reason_table
 
     reason_table = {}
-    origin_table = {}
     for clause in formula: # Iterate over all clauses and lits to find all vars
         for lit in clause: # Iterate over lits in the clause
             assignment_table[abs(lit)] = None
             reason_table[abs(lit)] = None
-            origin_table[abs(lit)] = None
     return assignment_table
 
 
@@ -86,15 +82,12 @@ def assign(lit, polarity, decision=False, raw=False, *, trace_type=None, message
     # Record the assignment in the partial assignment stack, and update reason/origin tables.
     partial_assignment.append((var, decision))
     reason_table[var] = list(reason_clause) if reason_clause else None
-    origin_table[var] = (
-        trace_type or ("decision" if decision else "unit_propagate" if reason_clause else "derived")
-    )
 
     if trace_type:
         _trace(
             trace_type,
             message or f"Assigned x{var}.",
-            affected_literal=lit,
+            reason_lit=lit,
             val=assignment_table[var],  # The actual value assigned to the var after handling polarity
             reason_clause=list(reason_clause) if reason_clause else None,
             is_decision=decision,
@@ -206,7 +199,6 @@ def backtrack():
         # Anything below decision point belongs to the branch we are leaving,so it is cleared before we keep rewinding
         assignment_table[lit] = None
         reason_table.pop(lit, None)
-        origin_table[lit] = None
         revert_vars.append(lit)
 
     return partial_assignment, assignment_table
@@ -253,11 +245,11 @@ def _build_solver_result(satisfiable, trace):
 
 
 """Main modern DPLL loop used by the website. The main difference from the classical version is just when we use the pure lit rule."""
-def solve_formula(clauses):
+def solve_formula(clauses, *, trace_enabled=True):
     reset_state()
     load_formula(clauses)
     initialize_assignment() # Create assignment/reason/origin tables for every var seen
-    _set_trace_collector()  # Get sorted list of vars for deterministic assignment order
+    _set_trace_collector(trace_enabled)  # Get sorted list of vars for deterministic assignment order
 
     _trace(
         "formula_loaded",
@@ -279,7 +271,7 @@ def solve_formula(clauses):
                     solved=True,
                     res="UNSAT",
                 )
-                return _build_solver_result(False, trace_collector.events)
+                return _build_solver_result(False, trace_collector.events if trace_collector is not None else [])
             # Undo to the last decision, flip it, then propagate again.
             backtrack()
             unit_propagate()
@@ -292,7 +284,7 @@ def solve_formula(clauses):
                 solved=True,
                 res="SAT",
             )
-            return _build_solver_result(True, trace_collector.events)
+            return _build_solver_result(True, trace_collector.events if trace_collector is not None else [])
 
         # No conflict and not done yet, so branch once and propagate.
         decide()
@@ -300,6 +292,6 @@ def solve_formula(clauses):
 
 
 """Convenience wrapper for file-based solving."""
-def solve_file(file_path):
+def solve_file(file_path, *, trace_enabled=False):
     clauses = scan_file(file_path)
-    return solve_formula(clauses)
+    return solve_formula(clauses, trace_enabled=trace_enabled)

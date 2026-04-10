@@ -14,34 +14,32 @@ partial_assignment = []      # (lit, is_decision, reason_clause) stack of assign
 assignment_table = {}        # Table for lit and their assignments
 decision_level_table = {}    # Table mapping each lit to its decision level
 reason_table = {}            # Table mapping each lit to the clause that caused its assignment
-origin_table = {}            # Table mapping each lit to assignment origin (decision/propagation/etc.)
 curr_decision_level = 0      # Current decision level in the CDCL search
 trace_collector = None       # To trace events for the website visualiser
 
 
 """Clear all module-level solver state so each run starts fresh"""
 def reset_state():
-    global formula, partial_assignment, assignment_table, decision_level_table, reason_table, origin_table, curr_decision_level, trace_collector
+    global formula, partial_assignment, assignment_table, decision_level_table, reason_table, curr_decision_level, trace_collector
 
     formula = []
     partial_assignment = []
     assignment_table = {}
     decision_level_table = {}
     reason_table = {}
-    origin_table = {}
     curr_decision_level = 0
     trace_collector = None
 
 
 """Build the current website snapshot from the live solver state. This is called by the trace collector when capturing events for the visualiser"""
 def _snapshot_state():
-    return build_cdcl_snapshot(formula, assignment_table, partial_assignment, decision_level_table, reason_table, origin_table, curr_decision_level)
+    return build_cdcl_snapshot(formula, assignment_table, partial_assignment, decision_level_table, reason_table, curr_decision_level)
 
 
 """Initialize tracing for this solver run"""
-def _set_trace_collector():
+def _set_trace_collector(enabled=True):
     global trace_collector
-    trace_collector = create_trace_collector(True, "cdcl_classical", "CDCL Classical", _snapshot_state, TraceCollector)
+    trace_collector = create_trace_collector(enabled, "cdcl_classical", "CDCL Classical", _snapshot_state, TraceCollector)
 
 
 """Small wrapper so CDCL code can emit events in one line"""
@@ -67,12 +65,11 @@ def load_formula(clauses):
 Everything starts unassigned. Decision levels start at 0 because nothing
 has been chosen yet"""
 def initialize_tables():
-    global assignment_table, decision_level_table, reason_table, origin_table
+    global assignment_table, decision_level_table, reason_table
 
     assignment_table = {}
     decision_level_table = {}
     reason_table = {}
-    origin_table = {}
 
     for clause in formula: # Iterate over all clauses and lits to find all vars
         for lit in clause: # Iterate over lits in the clause
@@ -80,7 +77,6 @@ def initialize_tables():
             assignment_table[var] = None 
             decision_level_table[var] = 0
             reason_table[var] = None
-            origin_table[var] = None
     return assignment_table, decision_level_table, reason_table
 
 
@@ -103,15 +99,12 @@ def assign(lit, polarity, forced_class=None, decision=False, raw=False, *, trace
     partial_assignment.append((var, decision, list(forced_class) if forced_class else None)) 
     decision_level_table[var] = curr_decision_level
     reason_table[var] = list(forced_class) if forced_class else None
-    origin_table[var] = (
-        trace_type or ("decision" if decision else "unit_propagate" if forced_class else "derived")
-    )
 
     if trace_type:
         _trace(
             trace_type,
             message or f"Assigned x{var}.",
-            affected_literal=lit,
+            reason_lit=lit,
             val=assignment_table[var],  # The actual value assigned to the var after handling polarity
             affected_clause=list(forced_class) if forced_class else None, # clause that caused this assignment
             reason_clause=list(forced_class) if forced_class else None,
@@ -328,7 +321,6 @@ def backjump(target_level=None):
         assignment_table[var] = None
         decision_level_table[var] = 0
         reason_table[var] = None
-        origin_table[var] = None
 
     curr_decision_level = target_level
     _trace(
@@ -360,9 +352,9 @@ Main CDCL loop.
 - explain / learn / backjump if needed
 - otherwise decide again
 """
-def CDCL():
+def CDCL(*, trace_enabled=True):
     initialize_tables()
-    _set_trace_collector()
+    _set_trace_collector(trace_enabled)
     _trace(
         "formula_loaded",
         f"Loaded formula with {len(formula)} clauses and {len(assignment_table)} vars.",
@@ -404,12 +396,12 @@ def CDCL():
 
 
 """Website-facing wrapper that returns the standard solver payload."""
-def solve_formula(clauses):
+def solve_formula(clauses, *, trace_enabled=True):
     reset_state()
     load_formula(clauses)
-    res = CDCL()
+    res = CDCL(trace_enabled=trace_enabled)
     satisfiable = res[0] is True
-    trace = trace_collector.events
+    trace = trace_collector.events if trace_collector is not None else []
     final_result = satisfiable
     return {
         "solver_id": "cdcl_classical",
@@ -422,6 +414,6 @@ def solve_formula(clauses):
 
 
 """Convenience wrapper for file-based solving."""
-def solve_file(file_path):
+def solve_file(file_path, *, trace_enabled=False):
     clauses = scan_file(file_path)
-    return solve_formula(clauses)
+    return solve_formula(clauses, trace_enabled=trace_enabled)

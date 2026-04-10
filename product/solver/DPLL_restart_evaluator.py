@@ -13,31 +13,29 @@ formula = []                 # List of clauses, -ve means negation
 assignment_table = {}        # Table for lit and their assignments
 partial_assignment = []      # (lit, is_decision) pairs for the current assignment stack
 reason_table = {}            # Table mapping each lit to the clause that caused its assignment
-origin_table = {}            # Table mapping each lit to assignment origin (decision/propagation/etc.)
 trace_collector = None       # To trace events for the website visualiser
 RESTART_THRESHOLD = 5        # Restart after this many conflicts
 
 
 """Clear all module-level solver state so each run starts fresh."""
 def reset_state():
-    global formula, assignment_table, partial_assignment, reason_table, origin_table, trace_collector
+    global formula, assignment_table, partial_assignment, reason_table, trace_collector
     formula = []
     assignment_table = {}
     partial_assignment = []
     reason_table = {}
-    origin_table = {}
     trace_collector = None
 
 
 """Build the current website snapshot from the live solver state. This is called by the trace collector when capturing events for the visualiser"""
 def _snapshot_state():
-    return build_dpll_snapshot(formula, assignment_table, partial_assignment, reason_table, origin_table)
+    return build_dpll_snapshot(formula, assignment_table, partial_assignment, reason_table)
 
 
 """Initialize tracing for this solver run."""
-def _set_trace_collector():
+def _set_trace_collector(enabled=True):
     global trace_collector
-    trace_collector = create_trace_collector(True, "dpll_modern_restart", "DPLL Modern Restart", _snapshot_state, TraceCollector)
+    trace_collector = create_trace_collector(enabled, "dpll_modern_restart", "DPLL Modern Restart", _snapshot_state, TraceCollector)
 
 
 """Small wrapper so solver code can emit events in one line"""
@@ -61,16 +59,14 @@ def load_formula(clauses):
 
 """Create the assignment/reason/origin tables for every var seen."""
 def initialize_assignment():
-    global assignment_table, reason_table, origin_table
+    global assignment_table, reason_table
 
     reason_table = {}
-    origin_table = {}
     for clause in formula: # Iterate over all clauses and lits to find all vars
         for lit in clause: # Iterate over lits in the clause
             var = abs(lit)
             assignment_table[var] = None
             reason_table[var] = None
-            origin_table[var] = None
     return assignment_table
 
 
@@ -89,15 +85,12 @@ def assign(lit, polarity, decision=False, raw=False, *, trace_type=None, message
     # Record the assignment in the partial assignment stack, and update reason/origin tables.
     partial_assignment.append((var, decision))
     reason_table[var] = list(reason_clause) if reason_clause else None
-    origin_table[var] = (
-        trace_type or ("decision" if decision else "unit_propagate" if reason_clause else "derived")
-    )
 
     if trace_type:
         _trace(
             trace_type,
             message or f"Assigned x{var}.",
-            affected_literal=lit,
+            reason_lit=lit,
             val=assignment_table[var],  # The actual value assigned to the var after handling polarity
             reason_clause=list(reason_clause) if reason_clause else None,
             is_decision=decision,
@@ -198,13 +191,12 @@ def backtrack():
                 trace_type="backtrack",
                 message=f"Backtracking flipped x{lit} to {flipped_value}.")
             # If we have emitted any events, add the list of reverted vars to the latest event for the visualiser to show which assignments were undone by this backtrack
-            if trace_collector.events:
+            if trace_collector and trace_collector.events:
                 trace_collector.events[-1]["revert_vars"] = revert_vars
             break
 
         assignment_table[lit] = None
         reason_table.pop(lit, None)
-        origin_table[lit] = None
         revert_vars.append(lit)
 
     return partial_assignment, assignment_table
@@ -220,7 +212,6 @@ def restart():
         # Clear every assignment and its metadata before re-running preprocessing.
         assignment_table[var] = None
         reason_table[var] = None
-        origin_table[var] = None
 
     _trace(
         "restart",
@@ -271,11 +262,11 @@ def _build_solver_result(satisfiable, trace):
 
 
 """Main modern DPLL loop with periodic restart. Pure lit elimination remains a pre-processing step. After enough conflicts, the solver restarts from the root assignment and keeps searching"""
-def solve_formula(clauses):
+def solve_formula(clauses, *, trace_enabled=True):
     reset_state()
     load_formula(clauses)
     initialize_assignment()
-    _set_trace_collector()
+    _set_trace_collector(trace_enabled)
 
     _trace(
         "formula_loaded",
@@ -302,7 +293,7 @@ def solve_formula(clauses):
                     solved=True,
                     res="UNSAT",
                 )
-                return _build_solver_result(False, trace_collector.events)
+                return _build_solver_result(False, trace_collector.events if trace_collector is not None else [])
 
             backtrack()
             unit_propagate()
@@ -324,13 +315,13 @@ def solve_formula(clauses):
                 solved=True,
                 res="SAT",
             )
-            return _build_solver_result(True, trace_collector.events)
+            return _build_solver_result(True, trace_collector.events if trace_collector is not None else [])
 
         decide(default_polarity=decision_polarity)
         unit_propagate()
 
 
 """Convenience wrapper for file-based solving."""
-def solve_file(file_path):
+def solve_file(file_path, *, trace_enabled=False):
     clauses = scan_file(file_path)
-    return solve_formula(clauses)
+    return solve_formula(clauses, trace_enabled=trace_enabled)

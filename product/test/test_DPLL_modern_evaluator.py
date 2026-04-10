@@ -15,7 +15,6 @@ def _reset_state():
     DPLL_modern_evaluator.assignment_table = {}
     DPLL_modern_evaluator.partial_assignment = []
     DPLL_modern_evaluator.reason_table = {}
-    DPLL_modern_evaluator.origin_table = {}
     DPLL_modern_evaluator.trace_collector = None
 
 
@@ -196,7 +195,6 @@ def test_unit_propagate_forced_assignment():
     DPLL_modern_evaluator.assignment_table = {1: False, 2: False, 3: None}
     DPLL_modern_evaluator.partial_assignment = []
     DPLL_modern_evaluator.reason_table = {}
-    DPLL_modern_evaluator.origin_table = {}
     DPLL_modern_evaluator.trace_collector = None
     
     partial_assignment, assignment_table = DPLL_modern_evaluator.unit_propagate()
