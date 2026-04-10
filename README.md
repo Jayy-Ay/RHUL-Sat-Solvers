@@ -1,4 +1,4 @@
-# Final Year Project - SAT Solver Implementation
+# SAT Solver Visualiser
 
 [![Status][status-img]][status]
 [![Language][language-img]][language]
@@ -6,105 +6,177 @@
 [![Project Type][project-type-img]][project-type]
 [![Maintained][maintained-img]][maintained]
 
-An in-progress final year project focused on the design, implementation, and evaluation of SAT solving techniques, starting from CNF parsing and formula evaluation and progressing toward DPLL-based solving and more advanced methods such as CDCL.
+Interactive SAT solver teaching and comparison platform built with a React frontend and a Python FastAPI backend.
 
 ## Table of Contents
 
-- [Project Overview](#project-overview)
-- [Focus Areas](#focus-areas)
-- [Goals and Scope](#goals-and-scope)
-- [Current Progress](#current-progress)
-- [Current Repository Structure](#current-repository-structure)
-- [How to Use](#how-to-use)
-- [Planned Work and Roadmap](#planned-work-and-roadmap)
-- [Documentation](#documentation)
-- [Author](#author)
+- [What It Does](#what-it-does)
+- [Project Structure](#project-structure)
+- [Running The Website](#running-the-website)
+- [Backend API](#backend-api)
+- [Trace Shape](#trace-shape)
+- [Notes On Solver Preservation](#notes-on-solver-preservation)
+- [Frontend Notes](#frontend-notes)
+- [Verification Performed](#verification-performed)
 
-## Project Overview
+## What It Does
 
-This repository documents both the software implementation and technical development process for a SAT solver project. The work is structured to combine theoretical understanding with practical solver engineering, with an emphasis on correctness, testability, and iterative improvement.
+- Validates pasted or uploaded DIMACS CNF formulas with clear backend errors
+- Generates random CNF instances with configurable size, seed, and optional satisfiable bias
+- Runs the existing solver files directly, without replacing their core logic:
+  - `product/solver/DPLL_classical_evaluator.py`
+  - `product/solver/DPLL_modern_evaluator.py`
+  - `product/solver/CDCL_classical_evaluator.py`
+  - `product/solver/CDCL_restart_evaluator.py`
+- Returns structured step-by-step traces for educational playback
+- Supports side-by-side solver comparison with runtime and event metrics
+- Visualises:
+  - raw DIMACS CNF
+  - clause-by-clause solver state
+  - partial assignments and decision levels
+  - implications, conflicts, learned clauses, backtracks, backjumps, and restarts
+  - a simple implication graph for CDCL runs
 
-## Focus Areas
-
-- DIMACS CNF parsing and evaluation workflows
-- Core SAT solving strategies using DPLL variants
-- Verification through unit tests on representative CNF inputs
-- Progressive development toward advanced conflict-driven solving techniques
-
-## Goals and Scope
-
-- Build a reliable SAT solving foundation starting from CNF evaluation
-- Implement and compare DPLL-oriented solving approaches
-- Establish a clear code and test structure suitable for academic reporting
-- Extend the solver toward advanced techniques, including CDCL, as the project matures
-
-## Current Progress
-
-The repository currently contains a working SAT foundation with tested components and ongoing solver development:
-
-- CNF evaluator implementation is available and tested
-- DIMACS format parsing is implemented
-- Truth assignment evaluation for CNF formulas is implemented
-- DPLL-related implementation work is present in the product module
-- Unit tests are included for core evaluator and DPLL components
-- The broader direction is to progress from DPLL foundations toward more advanced SAT solving, including CDCL-style techniques
-
-## Current Repository Structure
+## Project Structure
 
 ```text
-PROJECT/
-├── README.md                    # This file
-├── diary.md                     # Development diary and progress log
-├── documents/
-│   └── README.md                # Documentation folder
-└── product/
-    ├── cnf_evaluator.py         # CNF evaluation implementation
-    ├── DPLL_evaluator.py        # DPLL algorithm implementation
-    ├── README.md                # Product documentation
-    ├── data/
-    │   ├── demo.cnf              # Sample CNF file
-    │   └── with_pure_literal.cnf # CNF file for pure literal testing
-    └── test/
-        ├── test_cnf_evaluator.py   # CNF evaluator unit tests
-        └── test_DPLL_evaluator.py  # DPLL evaluator unit tests
+FYP-Actual/
+├── product/
+│   ├── Display/
+│   │   ├── api.py             # FastAPI routes
+│   │   ├── app.py             # FastAPI entry point and static serving
+│   │   ├── dimacs.py          # DIMACS parsing and validation
+│   │   ├── generator.py       # Random CNF generation
+│   │   ├── solver_adapters.py # Common adapter layer over existing solver files
+│   │   └── static/
+│   │       ├── app.js         # React frontend
+│   │       ├── index.html     # SPA shell
+│   │       ├── styles.css     # Visual styling
+│   │       └── vendor/        # Vendored no-build React runtime
+│   ├── requirements.txt       # Python dependencies for the website/backend
+│   ├── README.md              # Product-specific guide
+│   ├── solver/                # Solver implementations
+│   └── util/                  # Shared trace helpers
+├── quickstart.sh
+└── README.md
 ```
 
-## How to Use
+## Running The Website
 
-- Start with `product/README.md` for implementation-specific usage details.
-- Use the sample CNF files in `product/data/` for initial validation.
-- Run and extend tests in `product/test/` while adding new solver functionality.
+1. Create and activate a virtual environment from the repository root:
 
-## Planned Work and Roadmap
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-- Continue strengthening DPLL solver behavior and supporting procedures
-- Expand test coverage for solver edge cases and larger CNF instances
-- Add structured benchmarking and comparative evaluation
-- Advance implementation toward conflict-driven techniques (CDCL)
-- Consolidate findings into final technical and experimental project documentation
+2. Install the Python dependencies:
 
-## Documentation
+```bash
+pip install -r product/requirements.txt
+```
 
-- `diary.md`: development log and project progress notes
-- `documents/README.md`: documentation index and supporting write-ups
-- `product/README.md`: product-level implementation and usage notes
+3. Start the FastAPI app from the repository root:
 
-## Author
+```bash
+uvicorn product.Display.app:app --reload
+```
 
-- **Jared Tan**
-- Last Updated: **22-3-2025**
+If you want the one-command setup instead, run:
 
-[status-img]: https://img.shields.io/badge/status-in%20progress-0a7f5a?style=for-the-badge
-[status]: #current-progress
+```bash
+bash quickstart.sh
+```
 
-[language-img]: https://img.shields.io/badge/language-python-3776ab?style=for-the-badge&logo=python&logoColor=white
-[language]: #focus-areas
+If you prefer to launch from inside `product/`, use:
 
-[domain-img]: https://img.shields.io/badge/domain-sat%20solving-1f4e79?style=for-the-badge
-[domain]: #project-overview
+```bash
+cd product
+uvicorn Display.app:app --reload
+```
 
-[project-type-img]: https://img.shields.io/badge/project-final%20year%20project-5c4ee5?style=for-the-badge
-[project-type]: #goals-and-scope
+4. Open the website in your browser:
 
-[maintained-img]: https://img.shields.io/badge/maintained-yes-2d7d46?style=for-the-badge
-[maintained]: #planned-work-and-roadmap
+```text
+http://127.0.0.1:8000
+```
+
+5. Stop the server with `Ctrl+C` when you are done.
+
+## Backend API
+
+- `GET /api/health`
+- `GET /api/solvers`
+- `POST /api/formulas/validate`
+- `POST /api/formulas/generate`
+- `POST /api/formulas/from-boolean`
+- `POST /api/solvers/run`
+
+## Trace Shape
+
+Each solver emits a lightweight common schema with solver-specific details layered on top:
+
+```json
+{
+  "step": 12,
+  "type": "implication",
+  "message": "Boolean constraint propagation forced x5 from clause [-3, 5].",
+  "affected_literal": 5,
+  "reason_clause": [-3, 5],
+  "decision_level": 2,
+  "assignment_sequence": [
+    {
+      "variable": 5,
+      "value": true,
+      "decision": false,
+      "decision_level": 2,
+      "reason_clause": [-3, 5]
+    }
+  ],
+  "formula_state": [
+    {
+      "index": 3,
+      "clause": [-3, 5],
+      "status": "satisfied"
+    }
+  ]
+}
+```
+
+## Notes On Solver Preservation
+
+The four solver files remain separate and keep their own solving logic. The changes are intentionally minimal:
+
+- shared `solve_formula(...)` entry points are preserved
+- trace and snapshot reporting were enriched for the UI
+- runtime measurement and normalized comparison metrics are added in the adapter layer
+- CDCL propagation events are labelled as implications for clearer teaching output
+
+## Frontend Notes
+
+- The frontend is React-based and served directly by FastAPI
+- There is no Node build step in this repository
+- React, ReactDOM, and HTM are vendored locally under `product/Display/static/vendor/`
+
+## Verification Performed
+
+- `python -m compileall product`
+- direct solver smoke execution through `Display.solver_adapters.run_solver_batch(...)`
+- FastAPI route checks with `fastapi.testclient`
+- existing solver tests:
+
+```bash
+PYTHONPATH=. pytest product/test -q
+```
+
+[status]: #
+[language]: https://www.python.org/
+[domain]: #
+[project-type]: #
+[maintained]: #
+
+[status-img]: https://img.shields.io/badge/Status-Active%20Development-2ea44f
+[language-img]: https://img.shields.io/badge/Language-Python%20%7C%20JavaScript-3776AB?logo=python&logoColor=white
+[domain-img]: https://img.shields.io/badge/Domain-SAT%20Solving%20Education-8a2be2
+[project-type-img]: https://img.shields.io/badge/Project%20Type-Final%20Year%20Project-1f6feb
+[maintained-img]: https://img.shields.io/badge/Maintained-Yes-22863a

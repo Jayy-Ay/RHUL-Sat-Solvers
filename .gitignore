@@ -209,3 +209,9 @@ __pycache__/
 .pytest_cache/
 *.pyc
 *.pyo
+
+# SAT dataset
+product/data/SAT/
+
+# Generated benchmark output
+product/benchmark_output/

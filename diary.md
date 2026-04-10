@@ -134,3 +134,19 @@
 - **Completed** DPLL Classical (For Benchmarking)
 - **Completed** DPLL Modern (For Benchmarking)
 - **Challenges** Time Constraints
+
+### Written in 29/3/2
+- **In Progress** Coding - Benchmarking
+- **In Progress** Writing - Benchmarking
+- **In Progress** Adding Code Modularity
+- **Completed** Meeting with supervisor
+- **Completed** Coding - CDCL (Classical)
+- **Completed** Coding - CDCL with Restart
+- **Completed** Writing - CDCL (Classical) Pseudocode
+- **Completed** Writing - CDCL (Classical) Explaination
+- **Completed** Weiting - CDCL with Restart Pseudocode
+- **Completed** Weiting - CDCL with Restart Explaination
+- **Challenges** Learning Speed, Time Constraints
+**Notes**
+    This is the progress of 2 weeks
+
