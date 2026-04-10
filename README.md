@@ -41,19 +41,23 @@ Interactive SAT solver teaching and comparison platform built with a React front
 
 ```text
 FYP-Actual/
-├── Display/
-│   ├── api.py                 # FastAPI routes
-│   ├── app.py                 # FastAPI entry point and static serving
-│   ├── dimacs.py              # DIMACS parsing and validation
-│   ├── generator.py           # Random CNF generation
-│   ├── solver_adapters.py     # Common adapter layer over existing solver files
-│   └── static/
-│       ├── app.js             # React frontend
-│       ├── index.html         # SPA shell
-│       ├── styles.css         # Visual styling
-│       └── vendor/            # Vendored no-build React runtime
-├── product/                   # Solver implementations and shared trace helpers
-├── requirements.txt
+├── product/
+│   ├── Display/
+│   │   ├── api.py             # FastAPI routes
+│   │   ├── app.py             # FastAPI entry point and static serving
+│   │   ├── dimacs.py          # DIMACS parsing and validation
+│   │   ├── generator.py       # Random CNF generation
+│   │   ├── solver_adapters.py # Common adapter layer over existing solver files
+│   │   └── static/
+│   │       ├── app.js         # React frontend
+│   │       ├── index.html     # SPA shell
+│   │       ├── styles.css     # Visual styling
+│   │       └── vendor/        # Vendored no-build React runtime
+│   ├── requirements.txt       # Python dependencies for the website/backend
+│   ├── README.md              # Product-specific guide
+│   ├── solver/                # Solver implementations
+│   └── util/                  # Shared trace helpers
+├── quickstart.sh
 └── README.md
 ```
 
@@ -62,31 +66,29 @@ FYP-Actual/
 1. Create and activate a virtual environment from the repository root:
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
 2. Install the Python dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install -r product/requirements.txt
 ```
 
-3. Start the FastAPI app.
-
-From the repository root:
+3. Start the FastAPI app from the repository root:
 
 ```bash
 uvicorn product.Display.app:app --reload
 ```
 
-Or run the quickstart script from the repository root:
+If you want the one-command setup instead, run:
 
 ```bash
 bash quickstart.sh
 ```
 
-Or, if you prefer to run it from inside `product/`:
+If you prefer to launch from inside `product/`, use:
 
 ```bash
 cd product
@@ -107,6 +109,7 @@ http://127.0.0.1:8000
 - `GET /api/solvers`
 - `POST /api/formulas/validate`
 - `POST /api/formulas/generate`
+- `POST /api/formulas/from-boolean`
 - `POST /api/solvers/run`
 
 ## Trace Shape
@@ -153,11 +156,11 @@ The four solver files remain separate and keep their own solving logic. The chan
 
 - The frontend is React-based and served directly by FastAPI
 - There is no Node build step in this repository
-- React, ReactDOM, and HTM are vendored locally under `Display/static/vendor/`
+- React, ReactDOM, and HTM are vendored locally under `product/Display/static/vendor/`
 
 ## Verification Performed
 
-- `python -m compileall Display product`
+- `python -m compileall product`
 - direct solver smoke execution through `Display.solver_adapters.run_solver_batch(...)`
 - FastAPI route checks with `fastapi.testclient`
 - existing solver tests:

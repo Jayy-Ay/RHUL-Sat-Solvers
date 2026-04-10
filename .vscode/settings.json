@@ -1,0 +1,5 @@
+{
+  "python.defaultInterpreterPath": "/home/ja/Workspace/FYP-Actual/.venv/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "jupyter.jupyterServerType": "local"
+}

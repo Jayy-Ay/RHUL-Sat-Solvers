@@ -1,47 +1,67 @@
 #!/usr/bin/env bash
-# Do 'bash quickstart.sh' to run the website (locally)
+# Run the SAT Solver Visualiser locally from the repository root.
 
-# Quickstart script for the product display service.
 set -euo pipefail
 
 PORT="${PORT:-8000}"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+APP_MODULE="${APP_MODULE:-product.Display.app:app}"
 
-# Free the server port first so a stale process cannot block startup.
-if command -v lsof >/dev/null 2>&1; then
-  PIDS="$(lsof -ti tcp:"$PORT" 2>/dev/null || true)"
-  if [[ -n "$PIDS" ]]; then
-    kill $PIDS || true
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$SCRIPT_DIR"
+PRODUCT_DIR="$REPO_ROOT/product"
+VENV_DIR="$REPO_ROOT/.venv"
+REQUIREMENTS_FILE="$PRODUCT_DIR/requirements.txt"
+
+free_port() {
+  if command -v lsof >/dev/null 2>&1; then
+    local pids
+    pids="$(lsof -ti tcp:"$PORT" 2>/dev/null || true)"
+    if [[ -n "$pids" ]]; then
+      kill $pids || true
+      sleep 1
+    fi
+    return
+  fi
+
+  if command -v fuser >/dev/null 2>&1; then
+    fuser -k "$PORT"/tcp >/dev/null 2>&1 || true
     sleep 1
   fi
-elif command -v fuser >/dev/null 2>&1; then
-  fuser -k "$PORT"/tcp >/dev/null 2>&1 || true
-  sleep 1
-fi
+}
 
-# Determine the directory of this script and change to it.
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+ensure_python() {
+  if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
+    echo "error: $PYTHON_BIN is not available on PATH" >&2
+    exit 1
+  fi
+}
 
-PYTHON_BIN="${PYTHON_BIN:-python3}"
-VENV_DIR="$SCRIPT_DIR/.venv"
+ensure_venv() {
+  if [[ ! -d "$VENV_DIR" ]]; then
+    "$PYTHON_BIN" -m venv "$VENV_DIR"
+  fi
+  # shellcheck disable=SC1091
+  source "$VENV_DIR/bin/activate"
+}
 
-# Check if the specified Python binary is available. Else, print an error message and exit.
-if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
-  echo "error: $PYTHON_BIN is not available on PATH" >&2
-  exit 1
-fi
+install_dependencies() {
+  if [[ ! -f "$REQUIREMENTS_FILE" ]]; then
+    echo "error: expected requirements file at $REQUIREMENTS_FILE" >&2
+    exit 1
+  fi
 
-# Create a virtual environment if it doesn't exist.
-if [[ ! -d "$VENV_DIR" ]]; then
-  "$PYTHON_BIN" -m venv "$VENV_DIR"
-fi
+  python -m pip install --upgrade pip >/dev/null
+  python -m pip install -r "$REQUIREMENTS_FILE"
+}
 
-# Activate the virtual environment and install dependencies.
-source "$VENV_DIR/bin/activate"
+start_server() {
+  cd "$REPO_ROOT"
+  exec uvicorn "$APP_MODULE" --reload --port "$PORT"
+}
 
-# Upgrade pip and install dependencies from requirements.txt,
-python -m pip install --upgrade pip >/dev/null
-python -m pip install -r requirements.txt
-
-# Start the FastAPI application using uvicorn with auto-reload enabled.
-exec uvicorn product.Display.app:app --reload --port "$PORT"
+free_port
+ensure_python
+ensure_venv
+install_dependencies
+start_server

@@ -1,31 +1,64 @@
-## Product Module
+# Product Guide
 
-This directory contains the SAT solver implementations that power the visualiser:
+This folder contains the implementation behind the SAT Solver Visualiser: the FastAPI website backend, the static frontend assets, the solver modules, test files, and benchmark notebooks.
 
-- `solver/brute_force_evaluator.py`
-- `solver/DPLL_classical_evaluator.py`
-- `solver/DPLL_modern_evaluator.py`
-- `solver/DPLL_modern_restart_evaluator.py`
-- `solver/CDCL_classical_evaluator.py`
-- `solver/CDCL_restart_evaluator.py`
-- `solver/cnf_evaluator.py`
-- `util/trace_schema.py`
+## Folder Layout
 
-## What Changed For The Visualiser
+- `Display/`: FastAPI app, API routes, DIMACS parsing, random formula generation, solver adapters, and the static website files.
+- `solver/`: SAT solver implementations used by the visualiser.
+- `util/`: Shared helpers such as the trace schema utilities.
+- `test/`: Pytest coverage for solver and trace behaviour.
+- `data/`: Sample DIMACS files and datasets.
+- `benchmark.ipynb`: Notebook used for benchmarking experiments.
 
-The solver files now expose shared `solve_formula(...)` entry points and structured trace output so the website can show solver behaviour step by step. The solver implementations are still kept separate and are called directly by the backend adapter layer.
+## Running The Website
 
-## Running A Solver File Directly
+From the repository root:
 
-From the repository root or from inside `product/`:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r product/requirements.txt
+uvicorn product.Display.app:app --reload
+```
+
+Open `http://127.0.0.1:8000`.
+
+If you want the automatic setup path instead, run:
+
+```bash
+bash quickstart.sh
+```
+
+## Running From Inside `product/`
+
+```bash
+cd product
+uvicorn Display.app:app --reload
+```
+
+## Running Solver Files Directly
+
+From the repository root:
 
 ```bash
 python product/solver/DPLL_classical_evaluator.py
 python product/solver/DPLL_modern_evaluator.py
+python product/solver/DPLL_restart_evaluator.py
 python product/solver/CDCL_classical_evaluator.py
 python product/solver/CDCL_restart_evaluator.py
 ```
 
-## Running The Full Website
+## Running Tests
 
-Use the root-level instructions in [`README.md`](/home/ja/Workspace/FYP-Actual/README.md).
+From the repository root:
+
+```bash
+PYTHONPATH=. pytest product/test -q
+```
+
+## Notes
+
+- There is no Node build step in this repository.
+- The frontend is served directly by FastAPI from `Display/static/`.
+- Benchmark CSV output is generated under `benchmark_output/` and is now gitignored.

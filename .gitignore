@@ -212,3 +212,6 @@ __pycache__/
 
 # SAT dataset
 product/data/SAT/
+
+# Generated benchmark output
+product/benchmark_output/
