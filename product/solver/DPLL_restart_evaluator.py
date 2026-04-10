@@ -16,6 +16,11 @@ reason_table = {}            # Table mapping each lit to the clause that caused 
 trace_collector = None       # To trace events for the website visualiser
 RESTART_THRESHOLD = 5        # Restart after this many conflicts
 
+"""Return trace events defensively even when tracing is disabled or unavailable."""
+def _safe_trace_events():
+    events = getattr(trace_collector, "events", None)
+    return events if isinstance(events, list) else []
+
 
 """Clear all module-level solver state so each run starts fresh."""
 def reset_state():
@@ -191,8 +196,9 @@ def backtrack():
                 trace_type="backtrack",
                 message=f"Backtracking flipped x{lit} to {flipped_value}.")
             # If we have emitted any events, add the list of reverted vars to the latest event for the visualiser to show which assignments were undone by this backtrack
-            if trace_collector and trace_collector.events:
-                trace_collector.events[-1]["revert_vars"] = revert_vars
+            events = _safe_trace_events()
+            if events:
+                events[-1]["revert_vars"] = revert_vars
             break
 
         assignment_table[lit] = None
@@ -293,7 +299,7 @@ def solve_formula(clauses, *, trace_enabled=True):
                     solved=True,
                     res="UNSAT",
                 )
-                return _build_solver_result(False, trace_collector.events if trace_collector is not None else [])
+                return _build_solver_result(False, _safe_trace_events())
 
             backtrack()
             unit_propagate()
@@ -315,7 +321,7 @@ def solve_formula(clauses, *, trace_enabled=True):
                 solved=True,
                 res="SAT",
             )
-            return _build_solver_result(True, trace_collector.events if trace_collector is not None else [])
+            return _build_solver_result(True, _safe_trace_events())
 
         decide(default_polarity=decision_polarity)
         unit_propagate()
